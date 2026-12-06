@@ -1,0 +1,83 @@
+name: ci
+
+# Drill copy of cretula's ci.yml: the same jobs and matrix cell names (the
+# release workflow's gate requires all 13 test cells, agent-boundary and
+# ref-py), each running only this small package's quick checks.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# Actions are pinned to full commit SHAs:
+#   actions/checkout v7.0.1           3d3c42e5aac5ba805825da76410c181273ba90b1
+#   dtolnay/rust-toolchain 1.97.0     fa51344246423bb1896f389ae2a83b9784ddb363
+#     (head of the action's 1.97.0 branch; installs Rust 1.97.0, the channel
+#     in rust-toolchain.toml)
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        # macOS runs one representative build. The arm64 macOS runners often
+        # cannot be acquired (capacity), so this uses the standard Intel image.
+        include:
+          - os: macos-15-intel
+            features: "--features raw"
+        # The feature sets of cretula's matrix; in this package they are
+        # empty features with the same names.
+        features:
+          - ""
+          - "--features raw"
+          - "--no-default-features --features raw"
+          - "--features raw,install"
+          - "--features raw,accel"
+          - "--features raw,accel,fault-injection"
+    name: test (${{ matrix.os }}, ${{ matrix.features || 'default' }})
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@fa51344246423bb1896f389ae2a83b9784ddb363 # 1.97.0
+        with:
+          components: clippy
+      - name: Tests
+        run: cargo test --release ${{ matrix.features }}
+      - name: Clippy
+        run: cargo clippy --release --all-targets ${{ matrix.features }} -- -D warnings
+
+  # In cretula this job also checks what each feature build can reach
+  # (agent_check); the drill keeps only the release scripts.
+  agent-boundary:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@fa51344246423bb1896f389ae2a83b9784ddb363 # 1.97.0
+      # The release scripts against recorded answers, release.yml's shape and
+      # script pins, and a list to sign built from this commit with the
+      # real scripts, as release-candidate.yml builds it.
+      - name: Release scripts
+        run: sh scripts/test_release_scripts.sh
+
+  # Independent Python reference cross-check (standard library only, Python 3.9+).
+  ref-py:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Python reference suite
+        run: |
+          python3 --version
+          python3 tests/ref_py/run_all.py

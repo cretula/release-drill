@@ -1,0 +1,5 @@
+# FNV-1a 32-bit test vectors: <input as text> <hash, 8 lowercase hex>
+# "-" stands for the empty input.
+- 811c9dc5
+a e40c292c
+foobar bf9cf968

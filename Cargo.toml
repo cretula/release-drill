@@ -1,0 +1,31 @@
+[package]
+name = "cretula-release-drill"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.97"
+license = "AGPL-3.0-only"
+authors = ["h4lo-void"]
+description = "Throwaway package for drills of cretula's release process; test keys only, not cretula"
+repository = "https://github.com/cretula/release-drill"
+readme = "README.md"
+include = [
+    "/src/**",
+    "/Cargo.toml",
+    "/README.md",
+    "/LICENSE",
+    "/VERIFYING.md",
+    "/docs/security/**",
+]
+
+[lib]
+name = "cretula_release_drill"
+path = "src/lib.rs"
+
+# Empty features with the names of cretula's, so that ci.yml keeps the same
+# matrix cells (release.yml's gate requires all of them).
+[features]
+default = []
+raw = []
+install = []
+accel = []
+fault-injection = []
