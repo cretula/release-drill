@@ -151,3 +151,4 @@ jobs:
             -d "$body" > /dev/null
           echo "status cretula/release-list on $HEAD_SHA: $desc"
           echo "- Commit status \`cretula/release-list\`: \`$desc\`" >> "$GITHUB_STEP_SUMMARY"
+# drill probe: staged workflow change for merge method rebase
