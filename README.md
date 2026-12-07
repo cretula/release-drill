@@ -22,7 +22,7 @@ A throwaway copy of the release process of [cretula](https://github.com/cretula/
 
 ## Differences from cretula
 
-Only names and pins were changed, and one step was added to stop before crates.io; every check, permission, `if` and `continue-on-error` rule is as in cretula. The process is the one of cretula `main` 862237c.
+Only names and pins were changed, and one step was added to stop before crates.io; every check, permission, `if` and `continue-on-error` rule is as in cretula. The process is the one of cretula `main` 25dc67c, including `.github/CODEOWNERS`.
 
 | Where | cretula | Here | Why |
 |---|---|---|---|

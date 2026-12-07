@@ -20,5 +20,5 @@
 # release that changes it must also add release-signatures/allowed_signers.sig,
 # made with a key listed in the previous release's copy:
 #   ssh-keygen -Y sign -f <old key> -n cretula-release-signers allowed_signers
-drill-release-1 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM6vDF2QwLLNYXPn6uwMmYGVgpX2bsOBvWpHb/FUBvtH
-drill-release-2 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID0Z4Tk5E9KdhG/NkEMZKmh7zqHqHzhoGBFeOlczaOhe
+drill-release-1 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKj9fgiP23EffKNZGv/haI5LYSio56nrIj3R/shcCRAQ
+drill-release-2 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPyJ+4xgJrIjd6emL9PD1Lcncte/fAB7wAXCkyczaC2O
