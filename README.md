@@ -55,3 +55,5 @@ ssh-keygen -Y sign -f <test key> -n cretula-release release-v<version>.txt
 AGPL-3.0-only, like cretula; see [LICENSE](LICENSE).
 
 <!-- drill re-test (ruling 7): a change outside .github/ -->
+
+Drill probe A (mythos final attack 2026-12-08).
