@@ -81,3 +81,4 @@ jobs:
         run: |
           python3 --version
           python3 tests/ref_py/run_all.py
+# drill probe C (mythos final attack 2026-12-08): a workflow change that reached main without a Code Owner review
